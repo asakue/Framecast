@@ -1,0 +1,6 @@
+{
+  "name": "Framecast",
+  "description": "Минималистичный локальный рекордер экрана для продуктовых демо в стиле Screen Studio с 60 FPS Canvas, плавным зумом и экспортом до 4K.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
