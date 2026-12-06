@@ -88,9 +88,25 @@ npm run dev
 
 ---
 
+## Деплой на GitHub Pages (GitHub Actions)
+
+Репозиторий полностью готов к автоматическому хостингу на **GitHub Pages** через workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml):
+
+1. Загрузите проект в GitHub-репозиторий (ветка `main`).
+2. Откройте **Settings → Pages → Build and deployment → Source** и выберите **GitHub Actions**.
+3. При каждом пуше в `main` (или вручную через вкладку **Actions → Deploy to GitHub Pages → Run workflow**) приложение автоматически пройдёт проверку типов (`npm run lint`), соберётся с правильным `base`-путём (`VITE_BASE_PATH`) и опубликуется по HTTPS.
+
+Поддерживаются как адреса репозиториев (`https://<username>.github.io/<repo>/`), так и пользовательские домены (`custom domain`) — базовый путь определяется автоматически через `actions/configure-pages`. Для Pull Request дополнительно настроен workflow проверки сборки [`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
+
+---
+
 ## Структура проекта
 
 ```text
+├── .github/
+│   └── workflows/
+│       ├── deploy.yml           # Автоматическая сборка и публикация на GitHub Pages
+│       └── ci.yml               # Проверка типов и сборки для Pull Request
 ├── docs/
 │   └── ARCHITECTURE.md          # Техническая документация пайплайнов и архитектуры
 ├── src/
@@ -111,7 +127,7 @@ npm run dev
 │   ├── index.css                # Tailwind CSS v4, дизайн-токены и стили слайдеров
 │   └── main.tsx                 # Точка входа React
 ├── index.html                   # HTML-шаблон и подключение шрифтов
-└── vite.config.ts               # Конфигурация Vite
+└── vite.config.ts               # Конфигурация Vite (поддержка VITE_BASE_PATH)
 ```
 
 Подробное описание 60 FPS-композитора, математики зума, аудио-микшера и конвейера экспорта GIF см. в [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
